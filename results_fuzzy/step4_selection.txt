@@ -1,0 +1,8 @@
+Pre-declared rule among fuzzy_A..D: (1) fewest failures at D=10, (2) coverage last 3 h closest to 6 %, (3) smallest median waste at D=10.
+         fail_D10  cov_last3h  cov_gap  median_waste_D10
+model                                                   
+fuzzy_A         0       0.064    0.004              78.0
+fuzzy_D         0       0.053    0.007              91.0
+fuzzy_B         0       0.052    0.008              91.0
+fuzzy_C         0       0.050    0.010              91.0
+SELECTED: fuzzy_A   (comparison partner: crisp_A)

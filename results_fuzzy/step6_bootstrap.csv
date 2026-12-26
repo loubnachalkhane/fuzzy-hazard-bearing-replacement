@@ -1,0 +1,9 @@
+comparison,metric,better_if,mean_diff,ci_low,ci_high,share_resamples_fuzzy_better,interval_excludes_0
+fuzzy_A vs crisp_A (rescaled),loglik,higher,-0.06291369152644753,-0.1777219761460828,0.015451349143456502,0.0975,False
+fuzzy_A vs crisp_A (rescaled),brier_60,lower,0.0027684586944584947,-0.008300340388211716,0.012427925986216578,0.2861,False
+fuzzy_A vs crisp_A (rescaled),brier_60_last3h,lower,0.0015322796238806718,-0.009477570292768167,0.01153046590656196,0.3736,False
+fuzzy_A vs crisp_A (rescaled),|cov_last3h - 6%|,lower,0.0,0.0,0.0,0.0,False
+fuzzy_A vs weibull_lp (rescaled),loglik,higher,-0.00178288182627752,-0.15344978497052814,0.13116315357427666,0.5118,False
+fuzzy_A vs weibull_lp (rescaled),brier_60,lower,-0.00647983413095318,-0.041175244341501036,0.03820392290064885,0.6545,False
+fuzzy_A vs weibull_lp (rescaled),brier_60_last3h,lower,0.021425637023075653,-0.014417943210614502,0.06280419808690822,0.1439,False
+fuzzy_A vs weibull_lp (rescaled),|cov_last3h - 6%|,lower,0.0,0.0,0.0,0.0,False

@@ -1,0 +1,8 @@
+[all 26 bearings] primary metric (failures at D = 5 + D = 10):
+   fuzzy_A vs crisp_A: fuzzy 4 vs other 9 failures, mean diff -0.192 per bearing, 95% CI [-0.346, -0.038], excludes 0: True
+   fuzzy_A vs phm: fuzzy 4 vs other 6 failures, mean diff -0.077 per bearing, 95% CI [-0.192, +0.000], excludes 0: False
+   WORDING: "consistently fewer failures across rigs and baselines, not statistically significant"
+[without PRONOSTIA Bearing1_4] primary metric (failures at D = 5 + D = 10):
+   fuzzy_A vs crisp_A: fuzzy 4 vs other 9 failures, mean diff -0.200 per bearing, 95% CI [-0.360, -0.040], excludes 0: True
+   fuzzy_A vs phm: fuzzy 4 vs other 6 failures, mean diff -0.080 per bearing, 95% CI [-0.200, +0.000], excludes 0: False
+   WORDING: "consistently fewer failures across rigs and baselines, not statistically significant"

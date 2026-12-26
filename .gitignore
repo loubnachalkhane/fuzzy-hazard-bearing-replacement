@@ -1,0 +1,18 @@
+﻿# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Raw datasets (downloaded with phmd / Modal; too large for GitHub)
+data/
+datasets/
+*.zip
+*.mat
+
+# Editor / OS
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Backup scripts
+*_backup.py

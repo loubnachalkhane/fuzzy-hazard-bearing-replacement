@@ -1,0 +1,13 @@
+{
+  "R_FULL": 10.0,
+  "R_PERS": 1.25,
+  "TREND_MIN": 10.0,
+  "PERS_MIN": 10.0,
+  "channels": "max(horizontal, vertical) ratio",
+  "T_noise99": 1.160045569228768,
+  "T_noise95": 0.6545958471693689,
+  "trend_rising_zero": 0.6545958471693689,
+  "trend_rising_full": 3.4801367076863037,
+  "computed_on": "XJTU-SY",
+  "n_points": 6519
+}

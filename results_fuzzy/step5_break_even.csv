@@ -1,0 +1,13 @@
+comparison,prep_min,failures_sel,failures_other,hours_sel,hours_other,break_even_ratio,verdict
+fuzzy_A vs crisp_A,5,2,5,139.28,140.35,1.03848775207473,fuzzy_A cheaper when C_F/C_P > 1.04
+fuzzy_A vs crisp_A,10,0,1,129.85,134.25,1.5082787832113977,fuzzy_A cheaper when C_F/C_P > 1.51
+fuzzy_A vs crisp_A,20,0,0,82.5,111.82,,same failure rate: crisp_A always cheaper
+fuzzy_A vs crisp_A,30,2,2,72.83,96.07,-6.499999999999997,crisp_A cheaper for every ratio > 1
+fuzzy_A vs weibull_lp,5,2,7,139.28,123.83,0.6813630009853575,fuzzy_A cheaper for every ratio > 1
+fuzzy_A vs weibull_lp,10,0,6,129.85,122.33,0.8552817353356441,fuzzy_A cheaper for every ratio > 1
+fuzzy_A vs weibull_lp,20,0,2,82.5,16.72,-4.9803030303030305,fuzzy_A cheaper for every ratio > 1
+fuzzy_A vs weibull_lp,30,2,2,72.83,13.4,-6.5,fuzzy_A cheaper for every ratio > 1
+fuzzy_A vs phm,5,2,2,139.28,138.23,-6.500000000000064,fuzzy_A cheaper for every ratio > 1
+fuzzy_A vs phm,10,0,1,129.85,134.9,1.5833654216403554,fuzzy_A cheaper when C_F/C_P > 1.58
+fuzzy_A vs phm,20,0,1,82.5,116.67,7.212121212121213,fuzzy_A cheaper when C_F/C_P > 7.21
+fuzzy_A vs phm,30,2,2,72.83,41.38,-6.500000000000002,fuzzy_A cheaper for every ratio > 1
