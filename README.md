@@ -28,7 +28,8 @@ The method answers a maintenance planner's question directly: **given the curren
    - 4.12 [Maximum-likelihood fitting](#412-maximum-likelihood-fitting)
    - 4.13 [Evaluation quantities](#413-evaluation-quantities)
 5. [Notation](#5-notation)
-6. [Citation](#6-citation)
+6. [Cite us](#6-cite-us)
+7. [Contact](#7-contact)
 
 ---
 
@@ -102,7 +103,7 @@ This section gives the complete derivation behind the method, with full proofs o
 
 ### 4.1 Condition indicators
 
-At each decision time $t$ (one per minute), the RMS of each vibration channel $c \in \{H, V\}$ is smoothed with the median of the last three snapshots, which gives $x_t^{c}$. Each channel is compared with its own healthy level $m^{c}$, the median of $x^{c}$ over minutes 5–20 of the bearing's life. If that window is unstable (coefficient of variation above 0.2), or its level is more than three times the level of the other bearings under the same operating condition, the median healthy level of that condition is used instead.
+At each decision time $t$ (one per minute), the RMS of each vibration channel $c \in \lbrace H, V\rbrace $ is smoothed with the median of the last three snapshots, which gives $x_t^{c}$. Each channel is compared with its own healthy level $m^{c}$, the median of $x^{c}$ over minutes 5–20 of the bearing's life. If that window is unstable (coefficient of variation above 0.2), or its level is more than three times the level of the other bearings under the same operating condition, the median healthy level of that condition is used instead.
 
 The **degradation ratio** is the larger of the two channel ratios:
 
@@ -115,7 +116,7 @@ Three indicators are computed from it.
 **Abnormality** is the logarithm of the ratio, rescaled and clipped to $[0, 1]$:
 
 $$
-\tilde A_t = \min\left\{1,\ \max\left\{0,\ \frac{\ln r_t}{\ln 10}\right\}\right\}.
+\tilde A_t = \min\left\lbrace 1,\ \max\left\lbrace 0,\ \frac{\ln r_t}{\ln 10}\right\rbrace \right\rbrace .
 $$
 
 It equals 0 at the healthy level, $\ln 2/\ln 10 \approx 0.30$ at twice that level, $\ln 5/\ln 10 \approx 0.70$ at five times, and 1 at ten times.
@@ -129,14 +130,14 @@ $$
 **Persistence** $P_t$ is the share of the last 10 minutes in which the ratio exceeds 1.25:
 
 $$
-P_t = \frac{1}{n} \sum_{i} \mathbf 1\{ r_{u_i} > 1.25 \}.
+P_t = \frac{1}{n} \sum_{i} \mathbf 1\lbrace  r_{u_i} > 1.25 \rbrace .
 $$
 
 No indicator uses failure times.
 
 ### 4.2 Membership functions and rule firing strengths
 
-Each input has three linguistic labels with index $k \in \{0, 1, 2\}$.
+Each input has three linguistic labels with index $k \in \lbrace 0, 1, 2\rbrace $.
 
 **Abnormality and persistence** ($x \in [0,1]$) use triangular memberships centred at 0, 0.5 and 1:
 
@@ -149,7 +150,7 @@ $$
 **Trend** uses a rising membership calibrated on healthy data of the development set, with $T_{95} = 0.6546$ h⁻¹ (95th percentile of the healthy trend) and $3T_{99} = 3.4801$ h⁻¹ (three times its 99th percentile):
 
 $$
-\mu_{\text{rise}}(T) = \min\left\{1,\ \max\left\{0,\ \frac{T - T_{95}}{3T_{99} - T_{95}}\right\}\right\},
+\mu_{\text{rise}}(T) = \min\left\lbrace 1,\ \max\left\lbrace 0,\ \frac{T - T_{95}}{3T_{99} - T_{95}}\right\rbrace \right\rbrace ,
 $$
 
 $$
@@ -160,7 +161,7 @@ $$
 
 **Each partition sums to one.** For the triangular partition, on $[0, 0.5]$ we have $\mu_0 + \mu_1 = (1 - 2x) + 2x = 1$ and $\mu_2 = 0$; on $[0.5, 1]$, $\mu_1 + \mu_2 = (2 - 2x) + (2x - 1) = 1$ and $\mu_0 = 0$. For trend, the stable membership is defined as the remainder, and it is non-negative because $\mu_{\text{rise}}(T)$ and $\mu_{\text{rise}}(-T)$ are never both positive (since $T_{95} > 0$).
 
-A rule $r$ is a triple of labels $(k_A, k_T, k_P) \in \{0,1,2\}^3$, so there are 27 rules. Its **firing strength** is the product of memberships:
+A rule $r$ is a triple of labels $(k_A, k_T, k_P) \in \lbrace 0,1,2\rbrace ^3$, so there are 27 rules. Its **firing strength** is the product of memberships:
 
 $$
 w_r(t) = \mu_{k_A}(\tilde A_t)\ \mu^{T}_{k_T}(T_t)\ \mu_{k_P}(P_t).
@@ -236,7 +237,7 @@ $$
 For a risk limit $0 < \rho < 1$ chosen by the plant (here $\rho = 6\%$), the maximum affordable wait is the longest wait whose failure probability does not exceed $\rho$:
 
 $$
-\bar h_t = \max\left\{ h \ge 0 : p_t(h) \le \rho \right\}.
+\bar h_t = \max\left\lbrace  h \ge 0 : p_t(h) \le \rho \right\rbrace .
 $$
 
 **Equivalent condition on the cumulative hazard.** The map $x \mapsto 1 - e^{-x}$ is strictly increasing, so
@@ -419,24 +420,24 @@ For a bearing with $N$ decision points, failure time $E$ and remaining lives $L_
 **Brier score** of the event "failure within $h$ minutes" ($h = 10, 30, 60, 120$):
 
 $$
-\mathrm{BS}(h) = \frac{1}{N} \sum_{t} \Big( p_t(h) - \mathbf 1\{ L_t \le h \} \Big)^2 .
+\mathrm{BS}(h) = \frac{1}{N} \sum_{t} \Big( p_t(h) - \mathbf 1\lbrace  L_t \le h \rbrace  \Big)^2 .
 $$
 
 **Coverage** of the affordable wait (target $\rho$):
 
 $$
-\mathrm{Cov} = \frac{1}{N} \sum_{t} \mathbf 1\{ L_t < \bar h_t \}.
+\mathrm{Cov} = \frac{1}{N} \sum_{t} \mathbf 1\lbrace  L_t < \bar h_t \rbrace .
 $$
 
-**Replacement policy** with preparation time $D \in \{5, 10, 20, 30\}$ min: replacement is ordered the first time the wait falls to $D$ or below, and performed $D$ minutes later,
+**Replacement policy** with preparation time $D \in \lbrace 5, 10, 20, 30\rbrace $ min: replacement is ordered the first time the wait falls to $D$ or below, and performed $D$ minutes later,
 
 $$
-t_R = \min\{ t : \bar h_t \le D \} + D .
+t_R = \min\lbrace  t : \bar h_t \le D \rbrace  + D .
 $$
 
 The bearing fails before replacement if $E < t_R$; otherwise the unused life is $E - t_R$.
 
-**Long-run cost per operating hour** (renewal–reward theorem), with one cycle per bearing, cost $c_j = C_P$ for a timely replacement and $c_j = C_F$ for a failure, and operating time $\tau_j = \min\{ t_{R,j}, E_j \}$:
+**Long-run cost per operating hour** (renewal–reward theorem), with one cycle per bearing, cost $c_j = C_P$ for a timely replacement and $c_j = C_F$ for a failure, and operating time $\tau_j = \min\lbrace  t_{R,j}, E_j \rbrace $:
 
 $$
 g = \frac{\sum_j c_j}{\sum_j \tau_j}.
@@ -455,7 +456,7 @@ The **break-even ratio** is the value of $C_F/C_P$ above which the fuzzy policy 
 | $t$ | decision time (one per minute) |
 | $r_t$ | degradation ratio (RMS over healthy level, larger of two channels) |
 | $\tilde A_t,\ T_t,\ P_t$ | abnormality, trend (h⁻¹), persistence |
-| $\mu_k$ | membership of label $k \in \{0,1,2\}$ |
+| $\mu_k$ | membership of label $k \in \lbrace 0,1,2\rbrace $ |
 | $w_r(t)$ | firing strength of rule $r$ (27 rules) |
 | $a_r,\ b_r$ | transient and persistent hazard of rule $r$ |
 | $\tau$ | transient time constant |
@@ -470,18 +471,10 @@ The **break-even ratio** is the value of $C_F/C_P$ above which the fuzzy policy 
 | $D$ | preparation time of the replacement policy |
 | $L_t,\ E$ | remaining life at $t$, failure time |
 
-## 6. Citation
+## 6. Cite us
 
-If you use this code, please cite:
+If you use this code, please cite the paper (reference to be added after publication).
 
-```bibtex
-@inproceedings{Chalkhane2027,
-  author    = {Chalkhane, Loubna and Hamlich, Mohamed and Ventura Soto, Sebasti{\'a}n},
-  title     = {How long can we afford to wait? Risk-calibrated bearing replacement from fuzzy hazard rules},
-  booktitle = {SADASC 2027},
-  publisher = {Springer},
-  series    = {Communications in Computer and Information Science},
-  year      = {2027},
-  note      = {Under review}
-}
-```
+## 7. Contact
+
+Loubna Chalkhane, ENSAM Casablanca and University of Córdoba.
